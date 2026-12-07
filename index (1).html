@@ -1,0 +1,1061 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AWS Fundamentals & Python - Mock Exam (26BCACZ1E1)</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --correct: #16a34a;
+      --correct-bg: #dcfce7;
+      --wrong: #dc2626;
+      --wrong-bg: #fee2e2;
+      --shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 50px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #ffffff;
+      padding: 22px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    header p {
+      font-size: 0.86rem;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
+
+    .status-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 850px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    /* Mode & Set Selector Panel */
+    .mode-panel {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+    }
+
+    .mode-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mode-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mode-btn {
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .mode-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .set-selector {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed #cbd5e1;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .set-selector.show {
+      display: flex;
+    }
+
+    .set-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .set-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .set-btn.active {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    /* Buttons */
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      background: #475569;
+    }
+
+    .btn-secondary:hover {
+      background: #334155;
+    }
+
+    .btn-danger {
+      background: #dc2626;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+    }
+
+    /* Controls */
+    .top-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Question Cards */
+    .question-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .q-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .q-num {
+      background: #e0e7ff;
+      color: #1d4ed8;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 3px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-size: 0.96rem;
+      user-select: none;
+    }
+
+    .option-label:hover {
+      background-color: #f8fafc;
+      border-color: var(--primary);
+    }
+
+    .option-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Feedback Colors */
+    .option-correct {
+      color: var(--correct) !important;
+      background-color: var(--correct-bg) !important;
+      border-color: var(--correct) !important;
+      font-weight: 700;
+    }
+
+    .option-wrong {
+      color: var(--wrong) !important;
+      background-color: var(--wrong-bg) !important;
+      border-color: var(--wrong) !important;
+      font-weight: 700;
+    }
+
+    .locked .option-label {
+      cursor: default;
+    }
+
+    .locked .option-label:hover {
+      background-color: inherit;
+    }
+
+    /* Submit Section */
+    .submit-box {
+      text-align: center;
+      margin: 30px 0;
+    }
+
+    .btn-submit {
+      background: #16a34a;
+      font-size: 1.1rem;
+      padding: 14px 36px;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.35);
+    }
+
+    .btn-submit:hover {
+      background: #15803d;
+    }
+
+    /* Result Modal / Card */
+    #resultCard {
+      display: none;
+      background: var(--card);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+      border-top: 6px solid var(--primary);
+      text-align: center;
+    }
+
+    .score-display {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin: 10px 0;
+      color: #0f172a;
+    }
+
+    .verdict-badge {
+      display: inline-block;
+      padding: 8px 22px;
+      border-radius: 30px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin: 10px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .verdict-improved {
+      background: #dcfce7;
+      color: #15803d;
+      border: 2px solid #16a34a;
+    }
+
+    .verdict-study {
+      background: #fef9c3;
+      color: #a16207;
+      border: 2px solid #eab308;
+    }
+
+    .verdict-brainless {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 2px solid #dc2626;
+    }
+
+    .stars {
+      font-size: 1.6rem;
+      color: #f59e0b;
+      margin: 8px 0 16px;
+    }
+
+    .sync-status {
+      font-size: 0.85rem;
+      margin-top: 10px;
+      font-weight: 600;
+    }
+
+    /* History Section */
+    .history-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-top: 30px;
+      overflow-x: auto;
+    }
+
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 10px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 520px;
+    }
+
+    th, td {
+      padding: 10px 8px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    th {
+      background: #f8fafc;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .empty-msg {
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+      padding: 15px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>AWS Fundamentals & Python Exam</h1>
+    <p>Srinivas University • Course Code: 26BCACZ1E1 (150 Question Bank)</p>
+    <div class="status-bar" id="examStatusBar">
+      <span class="badge">Mode: <span id="headerModeLabel">Mode 1 (Shuffled)</span></span>
+      <span class="badge">Answered: <span id="answeredCount">0</span> / 50</span>
+      <span class="badge">Live Score: <span id="liveScore">0</span></span>
+    </div>
+  </header>
+
+  <!-- EXAM PAGE (Direct Questions View) -->
+  <div class="container" id="examPage">
+    <!-- Mode & Set Switcher -->
+    <div class="mode-panel">
+      <div class="mode-row">
+        <div class="mode-buttons">
+          <button type="button" class="mode-btn active" id="mode1Btn" onclick="switchMode(1)">
+            Mode 1: Shuffled (50 Qs)
+          </button>
+          <button type="button" class="mode-btn" id="mode2Btn" onclick="switchMode(2)">
+            Mode 2: Ordered Sets (3 × 50 Qs)
+          </button>
+        </div>
+        <button type="button" class="btn btn-secondary" id="reshuffleBtn" onclick="loadCurrentExam()">
+          ↻ Shuffle New 50-Q Exam
+        </button>
+      </div>
+
+      <div class="set-selector" id="setSelector">
+        <span class="set-label">Select Set (Not Shuffled):</span>
+        <button type="button" class="set-btn active" id="set1Btn" onclick="selectSet(1)">Set 1 (Q1 – Q50)</button>
+        <button type="button" class="set-btn" id="set2Btn" onclick="selectSet(2)">Set 2 (Q51 – Q100)</button>
+        <button type="button" class="set-btn" id="set3Btn" onclick="selectSet(3)">Set 3 (Q101 – Q150)</button>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <div id="activeExamInfo" style="font-size:0.92rem; font-weight:600; color:#334155;"></div>
+      <a href="#historySection" class="btn" style="text-decoration:none;">View Saved Records</a>
+    </div>
+
+    <!-- Result Summary Box -->
+    <div id="resultCard">
+      <h2>Exam Result Summary</h2>
+      <p style="font-size:0.95rem; color:#334155; margin-top:4px;">
+        <span id="resMode"></span>
+      </p>
+      <div class="score-display"><span id="finalMarks">0</span> / 50</div>
+      <div id="starRating" class="stars"></div>
+      <div id="verdictBox" class="verdict-badge"></div>
+      <p id="verdictSubtext" style="color: #475569; margin-top: 8px; font-size: 0.95rem;"></p>
+      <p id="serverSyncMsg" class="sync-status"></p>
+      <div style="margin-top: 18px;">
+        <button class="btn" onclick="loadCurrentExam()">Start Another Attempt</button>
+      </div>
+    </div>
+
+    <!-- Questions Container -->
+    <div id="quizContainer"></div>
+
+    <!-- Submit Button -->
+    <div class="submit-box">
+      <button class="btn btn-submit" onclick="submitExam()">Submit Exam & Save Marks</button>
+    </div>
+
+    <!-- Saved Marks History -->
+    <div class="history-card" id="historySection">
+      <div class="history-header">
+        <h3>Saved Records & Marks</h3>
+        <div>
+          <button class="btn btn-secondary" style="padding:6px 12px; font-size:0.8rem;" onclick="exportRecordsCSV()">Download CSV</button>
+          <button class="btn btn-danger" onclick="clearHistory()">Clear Local</button>
+        </div>
+      </div>
+      <div id="historyContent"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // OPTIONAL SERVER ENDPOINT URL (Google Apps Script Web App / Webhook / API)
+    // Paste your Google Apps Script Web App URL or backend API URL below to save
+    // Mode/Set and Exam Marks directly to a server/sheet.
+    // Leave blank ("") to save to browser storage & export CSV.
+    // =========================================================================
+    const SERVER_API_URL = "";
+
+    // Complete 150 Question Bank from AWS Fundamentals and Python (26BCACZ1E1)
+    const questionBank = [
+      { q: "Who created the Python programming language?", options: ["Guido van Rossum", "James Gosling", "Dennis Ritchie", "Bjarne Stroustrup"], ans: 0 },
+      { q: "Python is best described as:", options: ["A compiled-only language", "An interpreted, high-level language", "An assembly language", "A machine language"], ans: 1 },
+      { q: "What is the file extension of a Python script?", options: [".pt", ".python", ".py", ".pyt"], ans: 2 },
+      { q: "Which of the following is a free code editor from Microsoft commonly used for Python?", options: ["PyCharm", "Eclipse", "NetBeans", "Visual Studio Code"], ans: 3 },
+      { q: "Which command checks the installed Python version?", options: ["python --check", "python --version", "python -install", "python --release"], ans: 1 },
+      { q: "Which symbol is used for a single-line comment in Python?", options: ["#", "//", "/* */", "--"], ans: 0 },
+      { q: "Which of the following is a valid variable name in Python?", options: ["2count", "my-var", "_count", "class"], ans: 2 },
+      { q: "What is the data type of the value 3.14?", options: ["int", "float", "str", "bool"], ans: 1 },
+      { q: "What does type('Hello') return?", options: ["<class 'str'>", "<class 'char'>", "<class 'text'>", "<class 'string'>"], ans: 0 },
+      { q: "What is the result of 10 // 3?", options: ["3.33", "4", "3", "1"], ans: 2 },
+      { q: "What is the result of 2 ** 3?", options: ["6", "5", "9", "8"], ans: 3 },
+      { q: "What is the result of 10 % 3?", options: ["1", "3", "0", "3.33"], ans: 0 },
+      { q: "What data type does the input() function return by default?", options: ["int", "str", "float", "bool"], ans: 1 },
+      { q: "What is the purpose of the print() function?", options: ["To read input from the user", "To define a variable", "To display output on the screen", "To import a module"], ans: 2 },
+      { q: "What is the output of int('25') + 5?", options: ["30", "255", "'255'", "Error"], ans: 0 },
+      { q: "Which of the following is NOT a built-in Python data type?", options: ["int", "bool", "complex", "char"], ans: 3 },
+      { q: "What is the value of bool(0)?", options: ["True", "False", "None", "0"], ans: 1 },
+      { q: "Which statement about Python is correct?", options: ["Python is case-sensitive, so Name and name are different variables", "Python is not case-sensitive", "Variables must be declared with a type", "Python requires semicolons at the end of each line"], ans: 0 },
+      { q: "What does the = operator do in Python?", options: ["Compares two values", "Checks identity", "Assigns a value to a variable", "Adds two values"], ans: 2 },
+      { q: "Which operator is used for logical AND in Python?", options: ["&&", "&", "||", "and"], ans: 3 },
+      { q: "If x = 5, what is x after x += 3?", options: ["5", "8", "3", "15"], ans: 1 },
+      { q: "What does None represent in Python?", options: ["The absence of a value", "Zero", "An empty string", "False"], ans: 0 },
+      { q: "After a, b = 1, 2, what is the value of b?", options: ["1", "(1, 2)", "2", "Error"], ans: 2 },
+      { q: "Which operator is used to compare two values for equality?", options: ["=", "==", ":=", "=>"], ans: 1 },
+      { q: "In Python, indentation is used to:", options: ["Make code look neat only", "Declare variables", "Add comments", "Define blocks of code"], ans: 3 },
+      { q: "In Python, 'elif' stands for:", options: ["else if", "end if", "else for", "extra if"], ans: 0 },
+      { q: "What does range(5) generate?", options: ["1 to 5", "0 to 5", "0 to 4", "1 to 4"], ans: 2 },
+      { q: "Which loop is typically used to iterate over a sequence such as a list?", options: ["while", "for", "do-while", "repeat"], ans: 1 },
+      { q: "What does the break statement do?", options: ["Skips the current iteration", "Pauses the program", "Restarts the loop", "Exits the loop immediately"], ans: 3 },
+      { q: "What does the continue statement do?", options: ["Skips the rest of the current iteration and moves to the next", "Exits the loop", "Stops the program", "Repeats the loop from the start"], ans: 0 },
+      { q: "A while loop keeps running:", options: ["Exactly once", "Exactly ten times", "As long as its condition is True", "Until the program ends"], ans: 2 },
+      { q: "What does range(1, 10, 2) produce?", options: ["1, 2, 3, 4, 5", "1, 3, 5, 7, 9", "2, 4, 6, 8, 10", "1, 10, 2"], ans: 1 },
+      { q: "What does the pass statement do?", options: ["Does nothing; acts as a placeholder", "Exits the function", "Skips the loop", "Raises an error"], ans: 0 },
+      { q: "If s = 'Python', what is s[0]?", options: ["'y'", "'n'", "'Python'", "'P'"], ans: 3 },
+      { q: "If s = 'Python', what is s[-1]?", options: ["'P'", "'o'", "'n'", "Error"], ans: 2 },
+      { q: "If s = 'Python', what is s[1:4]?", options: ["'Pyt'", "'yth'", "'ytho'", "'tho'"], ans: 1 },
+      { q: "What is the output of len('Hello')?", options: ["5", "4", "6", "'Hello'"], ans: 0 },
+      { q: "What does 'hello'.upper() return?", options: ["'Hello'", "'hELLO'", "'HELLO'", "'hello'"], ans: 2 },
+      { q: "Which string method removes leading and trailing whitespace?", options: ["trim()", "remove()", "clean()", "strip()"], ans: 3 },
+      { q: "What does 'a,b,c'.split(',') return?", options: ["'abc'", "['a', 'b', 'c']", "('a', 'b', 'c')", "'a b c'"], ans: 1 },
+      { q: "Which of the following is a correct f-string?", options: ["f'Hi {name}'", "'Hi {name}'", "format Hi {name}'", "'Hi' + f{name}"], ans: 0 },
+      { q: "Strings in Python are:", options: ["Mutable", "Not ordered", "Immutable", "Always numeric"], ans: 2 },
+      { q: "What does 'abc'.replace('a', 'z') return?", options: ["'abc'", "'zbc'", "'zzz'", "'azc'"], ans: 1 },
+      { q: "What does 'python'.capitalize() return?", options: ["'PYTHON'", "'pYTHON'", "'python'", "'Python'"], ans: 3 },
+      { q: "What does s[::-1] do to a string s?", options: ["Reverses the string", "Removes the last character", "Returns the first character", "Raises an error"], ans: 0 },
+      { q: "What does 'Hello'.find('l') return?", options: ["3", "1", "2", "-1"], ans: 2 },
+      { q: "When does the else block of a for loop execute?", options: ["When the loop has an error", "When the loop finishes without hitting break", "Before the loop starts", "Only when break is used"], ans: 1 },
+      { q: "What is the output of: for i in range(3): print(i)?", options: ["1 2 3", "0 1 2 3", "3 2 1", "0 1 2"], ans: 3 },
+      { q: "What is the result of 'a' in 'apple'?", options: ["True", "False", "'a'", "0"], ans: 0 },
+      { q: "What is the result of 'Hello' * 2?", options: ["Error", "'Hello 2'", "'HelloHello'", "'Hello2'"], ans: 2 },
+      { q: "Which keyword is used to define a function in Python?", options: ["function", "def", "func", "define"], ans: 1 },
+      { q: "What does the return statement do in a function?", options: ["Sends a value back to the caller and ends the function", "Prints a value", "Starts a loop", "Imports a module"], ans: 0 },
+      { q: "A docstring is written using:", options: ["Single # symbol", "Double slashes", "Square brackets", "Triple quotes"], ans: 3 },
+      { q: "What does *args allow in a function?", options: ["Only one argument", "Keyword arguments only", "A variable number of positional arguments", "Default arguments"], ans: 2 },
+      { q: "What is a lambda function?", options: ["A function with no return", "A small anonymous function", "A built-in module", "A type of loop"], ans: 1 },
+      { q: "If f = lambda x: x * 2, what is f(4)?", options: ["8", "6", "4", "16"], ans: 0 },
+      { q: "Which statement about lists is correct?", options: ["Lists are immutable", "Lists cannot hold different types", "Lists are ordered and mutable", "Lists cannot have duplicates"], ans: 2 },
+      { q: "Which data structure is immutable?", options: ["List", "Dictionary", "Set", "Tuple"], ans: 3 },
+      { q: "A dictionary stores data as:", options: ["Key-value pairs", "Only numbers", "Indexed rows only", "Sorted values only"], ans: 0 },
+      { q: "Which collection stores only unique, unordered elements?", options: ["List", "Set", "Tuple", "String"], ans: 1 },
+      { q: "Which method adds an element to the end of a list?", options: ["add()", "insert_end()", "append()", "push()"], ans: 2 },
+      { q: "What is the output of [x*x for x in range(4)]?", options: ["[1, 4, 9, 16]", "[0, 2, 4, 6]", "[1, 2, 3, 4]", "[0, 1, 4, 9]"], ans: 3 },
+      { q: "Which of the following creates an empty dictionary?", options: ["{}", "[]", "()", "set()"], ans: 0 },
+      { q: "What is len((1, 2, 3))?", options: ["1", "2", "4", "3"], ans: 3 },
+      { q: "Which dictionary method returns a value safely without raising KeyError for a missing key?", options: ["fetch()", "get()", "find()", "read()"], ans: 1 },
+      { q: "What is the value of {1, 2, 2, 3}?", options: ["{1, 2, 2, 3}", "{1, 2}", "{1, 2, 3}", "Error"], ans: 2 },
+      { q: "What does **kwargs collect in a function?", options: ["Keyword arguments as a dictionary", "Positional arguments as a list", "Only integers", "Return values"], ans: 0 },
+      { q: "Which defines a default parameter value?", options: ["def f(x:5)", "def f(x->5)", "def f(default x=5)", "def f(x=5)"], ans: 3 },
+      { q: "How do you create a tuple with a single element 5?", options: ["(5)", "(5,)", "[5]", "{5}"], ans: 1 },
+      { q: "Which list method removes and returns the last element?", options: ["remove()", "delete()", "pop()", "discard()"], ans: 2 },
+      { q: "What does list.sort() do?", options: ["Sorts the list in place", "Returns a new sorted list", "Reverses the list", "Removes duplicates"], ans: 0 },
+      { q: "Which dictionary method returns all the keys?", options: ["values()", "items()", "all()", "keys()"], ans: 3 },
+      { q: "Which of these is immutable?", options: ["list", "tuple", "dictionary", "set"], ans: 1 },
+      { q: "What does a function without a return statement return?", options: ["0", "An empty string", "None", "An error"], ans: 2 },
+      { q: "Which operator is used to find the union of two sets?", options: ["|", "+", "&", "-"], ans: 0 },
+      { q: "What is cloud computing?", options: ["Storing data only on a local hard disk", "Delivery of computing services such as servers, storage and databases over the internet", "A type of programming language", "A wireless networking standard"], ans: 1 },
+      { q: "Which of the following is an example of IaaS?", options: ["Amazon EC2", "Gmail", "AWS Elastic Beanstalk", "Google Docs"], ans: 0 },
+      { q: "Which service model provides a platform for developers to build and deploy applications without managing the underlying infrastructure?", options: ["IaaS", "SaaS", "PaaS", "DaaS"], ans: 2 },
+      { q: "Which of the following is an example of SaaS?", options: ["Amazon EC2", "AWS Lambda", "Amazon S3", "Gmail"], ans: 3 },
+      { q: "What is an AWS Region?", options: ["A single data center", "A geographic area containing multiple Availability Zones", "A type of storage", "A billing plan"], ans: 1 },
+      { q: "What is an Availability Zone (AZ)?", options: ["One or more discrete data centers with redundant power and networking within a Region", "A country-level AWS office", "A virtual network card", "A user permission group"], ans: 0 },
+      { q: "Edge locations in AWS are mainly used by which service to deliver content with low latency?", options: ["Amazon EC2", "AWS IAM", "Amazon CloudFront", "Amazon RDS"], ans: 2 },
+      { q: "What does Amazon EC2 provide?", options: ["Object storage", "Serverless functions", "Identity management", "Resizable virtual servers in the cloud"], ans: 3 },
+      { q: "Amazon S3 is primarily used for:", options: ["Running virtual machines", "Object storage", "Managing user access", "Sending emails"], ans: 1 },
+      { q: "AWS Lambda is best described as:", options: ["A serverless compute service that runs code in response to events", "A virtual machine service", "A storage service", "A DNS service"], ans: 0 },
+      { q: "What is AWS IAM used for?", options: ["Storing files", "Running containers", "Managing users, roles and permissions securely", "Monitoring network traffic"], ans: 2 },
+      { q: "What does the pay-as-you-go pricing model of cloud mean?", options: ["You pay a fixed yearly fee", "You must buy hardware first", "You pay only after cancelling", "You pay only for the resources you use"], ans: 3 },
+      { q: "What is the AWS Management Console?", options: ["A command-line tool only", "A web-based interface to access and manage AWS services", "A programming language", "A hardware device"], ans: 1 },
+      { q: "Under the AWS Shared Responsibility Model, who is responsible for the physical security of data centers?", options: ["AWS", "The customer", "Both equally", "A third-party vendor"], ans: 0 },
+      { q: "In Amazon S3, what is the container that holds objects called?", options: ["Folder", "Volume", "Bucket", "Instance"], ans: 2 },
+      { q: "What is the core object of the NumPy library?", options: ["DataFrame", "ndarray", "Series", "Matrix list"], ans: 1 },
+      { q: "What is the standard way to import NumPy?", options: ["import numpy as np", "import np as numpy", "include numpy", "using numpy"], ans: 0 },
+      { q: "What is the shape of np.array([1, 2, 3])?", options: ["(1, 3)", "(3, 1)", "(3,)", "(1,)"], ans: 2 },
+      { q: "What does np.zeros((2, 3)) create?", options: ["A 3x2 array of ones", "A list of two zeros", "An empty array", "A 2x3 array filled with zeros"], ans: 3 },
+      { q: "What is the primary two-dimensional data structure in Pandas?", options: ["Series", "DataFrame", "Panel", "Array"], ans: 1 },
+      { q: "Which Pandas function reads a CSV file into a DataFrame?", options: ["pd.read_csv()", "pd.load_csv()", "pd.open_csv()", "pd.import_csv()"], ans: 0 },
+      { q: "What does df.head() display by default?", options: ["The last 5 rows", "The column names only", "The first 5 rows", "The summary statistics"], ans: 2 },
+      { q: "Which expression counts missing values in each column of a DataFrame?", options: ["df.count_missing()", "df.missing()", "df.nulls()", "df.isnull().sum()"], ans: 3 },
+      { q: "Which method removes rows containing missing values?", options: ["df.remove()", "df.dropna()", "df.clean()", "df.erase()"], ans: 1 },
+      { q: "What does df.describe() provide?", options: ["Summary statistics of numeric columns", "The file path", "The column data types only", "A plot of the data"], ans: 0 },
+      { q: "Which method shows column data types and non-null counts?", options: ["df.types()", "df.shape", "df.info()", "df.columns"], ans: 2 },
+      { q: "Which Python library is commonly used to access Amazon S3 programmatically?", options: ["requests", "flask", "matplotlib", "boto3"], ans: 3 },
+      { q: "In Amazon S3, what uniquely identifies an object within a bucket?", options: ["Tag", "Key", "Region", "Role"], ans: 1 },
+      { q: "What does df.fillna(0) do?", options: ["Replaces missing values with 0", "Deletes all zeros", "Fills only the first row", "Converts all values to 0"], ans: 0 },
+      { q: "A Pandas Series is:", options: ["A two-dimensional table", "A Python dictionary", "A one-dimensional labeled array", "A database connection"], ans: 2 },
+      { q: "Which statement correctly describes the relationship between AI, ML and Deep Learning?", options: ["AI is a subset of Deep Learning", "Deep Learning is a subset of ML, which is a subset of AI", "ML is a subset of Deep Learning", "They are unrelated"], ans: 1 },
+      { q: "Deep learning primarily uses:", options: ["Multi-layer neural networks", "Only decision rules written by hand", "Spreadsheets", "Only linear equations"], ans: 0 },
+      { q: "Supervised learning uses:", options: ["Unlabeled data only", "No data", "Labeled data", "Random rewards only"], ans: 2 },
+      { q: "Which of these is an example of unsupervised learning?", options: ["Predicting house prices from labeled data", "Spam classification with labels", "Image labeling with given tags", "Clustering customers into groups without labels"], ans: 3 },
+      { q: "What is the correct order of the machine learning workflow?", options: ["Inference, training, data, evaluation", "Data, training, evaluation, inference", "Evaluation, data, inference, training", "Training, inference, data, evaluation"], ans: 1 },
+      { q: "What happens during the training phase?", options: ["The model learns patterns from data", "The model is deleted", "Predictions are shown to end users", "Data is collected from the internet"], ans: 0 },
+      { q: "What is inference in machine learning?", options: ["Cleaning the dataset", "Labeling the data", "Using a trained model to make predictions on new data", "Splitting data into folds"], ans: 2 },
+      { q: "What is overfitting?", options: ["The model is too simple", "The model has no training data", "The model trains too quickly", "The model performs well on training data but poorly on new data"], ans: 3 },
+      { q: "What is a test dataset used for?", options: ["Training the model", "Evaluating the model on unseen data", "Storing results", "Cleaning data"], ans: 1 },
+      { q: "What does Amazon Rekognition do?", options: ["Analyzes images and videos, such as detecting objects and faces", "Converts text to speech", "Transcribes audio", "Analyzes text sentiment"], ans: 0 },
+      { q: "Amazon Comprehend is used for:", options: ["Image analysis", "Speech synthesis", "Natural language processing such as sentiment and entity detection", "Virtual servers"], ans: 2 },
+      { q: "Amazon Transcribe converts:", options: ["Text to speech", "Image to text", "Text to image", "Speech to text"], ans: 3 },
+      { q: "Amazon Polly converts:", options: ["Speech to text", "Text to lifelike speech", "Images to labels", "Documents to tables"], ans: 1 },
+      { q: "Email spam detection is an example of which ML task?", options: ["Classification", "Regression", "Clustering", "Dimensionality reduction"], ans: 0 },
+      { q: "Which of the following is a typical real-world deep learning use case?", options: ["Sorting a list alphabetically", "Adding two numbers", "Recognizing faces in photos", "Formatting a date"], ans: 2 },
+      { q: "What is Generative AI?", options: ["AI that creates new content such as text, images or code", "AI that only classifies data", "AI that only stores data", "AI that only sorts data"], ans: 0 },
+      { q: "What is a foundation model?", options: ["A small rule-based program", "A database schema", "A large model trained on broad data that can be adapted to many tasks", "A hardware chip"], ans: 2 },
+      { q: "What does LLM stand for?", options: ["Linear Learning Method", "Large Language Model", "Low Latency Memory", "Layered Logic Module"], ans: 1 },
+      { q: "What is a prompt?", options: ["A model weight", "A type of database", "A training dataset", "The input instruction or question given to a generative model"], ans: 3 },
+      { q: "Which is a good prompt design practice?", options: ["Be clear and specific about the task, context and desired format", "Keep prompts as vague as possible", "Never give context", "Use only one word"], ans: 0 },
+      { q: "What is a token in the context of LLMs?", options: ["A password", "A payment unit only", "A unit of text such as a word or part of a word", "A network packet"], ans: 2 },
+      { q: "What is an embedding?", options: ["A compressed image file", "A numerical vector representing the meaning of text or other data", "A programming loop", "A cloud region"], ans: 1 },
+      { q: "What does RAG (Retrieval-Augmented Generation) do?", options: ["Trains a model from scratch", "Deletes old data", "Compresses the model", "Retrieves relevant external information and adds it to the prompt to ground the response"], ans: 3 },
+      { q: "What is a hallucination in Generative AI?", options: ["When a model generates plausible-sounding but incorrect or made-up information", "When a model runs slowly", "When a model refuses to answer", "When a model crashes"], ans: 0 },
+      { q: "What is bias in AI systems?", options: ["A hardware fault", "A faster training method", "Systematic unfair outcomes often caused by skewed training data", "A type of prompt"], ans: 2 },
+      { q: "What is few-shot prompting?", options: ["Giving no instructions", "Including a few examples in the prompt to guide the model", "Training the model for a few hours", "Using very short prompts"], ans: 1 },
+      { q: "Which technique helps reduce hallucinations?", options: ["Using vaguer prompts", "Increasing randomness", "Removing all context", "Grounding answers with retrieved trusted data (RAG)"], ans: 3 },
+      { q: "What is zero-shot prompting?", options: ["Asking the model to perform a task without giving any examples", "Using zero tokens", "Running the model offline", "Giving ten examples"], ans: 0 },
+      { q: "Which of the following is a principle of Responsible AI?", options: ["Hiding how decisions are made", "Ignoring user privacy", "Fairness, transparency and privacy", "Maximizing bias"], ans: 2 },
+      { q: "What is a context window in an LLM?", options: ["A GUI window", "The maximum amount of tokens the model can consider at once", "A training schedule", "A cloud region"], ans: 1 },
+      { q: "What is Amazon Bedrock?", options: ["A fully managed service that provides access to foundation models through an API", "A storage service", "A networking tool", "A database engine"], ans: 0 },
+      { q: "What is typically required before using a foundation model in Amazon Bedrock?", options: ["Buying physical hardware", "Requesting or enabling access to the model in your account", "Training the model yourself", "Installing a GPU driver"], ans: 1 },
+      { q: "What is Amazon Q?", options: ["A storage class", "A database", "A networking service", "A generative AI-powered assistant for work and development"], ans: 3 },
+      { q: "What does Amazon Q Developer help with?", options: ["Generating, explaining and debugging code", "Only billing reports", "Only hardware setup", "Only email"], ans: 0 },
+      { q: "What is the purpose of the Playground in Amazon Bedrock?", options: ["Deploying servers", "Managing IAM users", "Testing prompts and models in the console", "Storing objects"], ans: 2 },
+      { q: "Which boto3 client name is used to invoke models in Amazon Bedrock?", options: ["s3", "bedrock-runtime", "ec2", "lambda-runtime"], ans: 1 },
+      { q: "Which inference parameter controls the randomness of a model's output?", options: ["region", "bucket", "key", "temperature"], ans: 3 },
+      { q: "What does the max tokens parameter control?", options: ["The maximum length of the generated response", "The number of users", "The model price", "The region"], ans: 0 },
+      { q: "What effect does a lower temperature value generally have?", options: ["More random output", "Slower network", "More deterministic and focused output", "Larger responses"], ans: 2 },
+      { q: "Amazon Bedrock offers foundation models from:", options: ["Only one provider", "Multiple AI companies and Amazon through a single API", "Only open-source projects", "No external models"], ans: 1 },
+      { q: "Do you need to manage servers to use Amazon Bedrock?", options: ["No, it is serverless and fully managed", "Yes, you must provision GPUs", "Yes, you must install the model", "Yes, you must set up Kubernetes"], ans: 0 },
+      { q: "In the mini project, what is the basic flow of a prompt-based Gen AI assistant?", options: ["Output, then input, then model", "Model, then storage, then output", "Storage only", "User prompt, call Bedrock model, display the response"], ans: 3 },
+      { q: "What does Amazon Q Business typically do?", options: ["Hosts virtual machines", "Manages DNS records", "Answers questions using a company's own data and systems", "Stores backups"], ans: 2 },
+      { q: "Which Amazon Bedrock capability supports RAG by connecting models to your own data?", options: ["Bedrock Playground only", "Knowledge Bases for Amazon Bedrock", "Amazon EC2", "AWS Budgets"], ans: 1 },
+      { q: "What is needed to allow a Python script to call Amazon Bedrock models securely?", options: ["IAM permissions (such as bedrock:InvokeModel) for the user or role", "No permissions at all", "A public S3 bucket", "A static website"], ans: 0 }
+    ];
+
+    let currentMode = 1; // 1 = Shuffled 50 Qs, 2 = 3 Sets of 50 Qs in original non-shuffled order
+    let currentSet = 1;  // 1 (Q1-50), 2 (Q51-100), 3 (Q101-150)
+    let currentExam = []; // Each item: { item, bankNumber }
+    let userAnswers = {};
+    let score = 0;
+    let isSubmitted = false;
+
+    function getModeTitle() {
+      if (currentMode === 1) {
+        return "Mode 1: Shuffled (50 Qs)";
+      }
+      const start = (currentSet - 1) * 50 + 1;
+      const end = currentSet * 50;
+      return `Mode 2: Set ${currentSet} (Q${start}–Q${end}, Ordered)`;
+    }
+
+    async function sendToServer(payload) {
+      if (!SERVER_API_URL || SERVER_API_URL.trim() === "") {
+        return { sent: false, reason: "no_url" };
+      }
+      try {
+        await fetch(SERVER_API_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        return { sent: true };
+      } catch (err) {
+        console.error("Server sync failed:", err);
+        return { sent: false, reason: "error" };
+      }
+    }
+
+    function switchMode(mode) {
+      currentMode = mode;
+      document.getElementById("mode1Btn").classList.toggle("active", mode === 1);
+      document.getElementById("mode2Btn").classList.toggle("active", mode === 2);
+
+      const setSelector = document.getElementById("setSelector");
+      const reshuffleBtn = document.getElementById("reshuffleBtn");
+
+      if (mode === 1) {
+        setSelector.classList.remove("show");
+        reshuffleBtn.style.display = "inline-block";
+      } else {
+        setSelector.classList.add("show");
+        reshuffleBtn.style.display = "none";
+        updateSetButtons();
+      }
+
+      loadCurrentExam();
+    }
+
+    function selectSet(setNum) {
+      currentSet = setNum;
+      updateSetButtons();
+      loadCurrentExam();
+    }
+
+    function updateSetButtons() {
+      [1, 2, 3].forEach(num => {
+        const btn = document.getElementById(`set${num}Btn`);
+        if (btn) btn.classList.toggle("active", currentSet === num);
+      });
+    }
+
+    function shuffleArray(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function escapeHTML(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function loadCurrentExam() {
+      const taggedBank = questionBank.map((item, idx) => ({
+        item: item,
+        bankNumber: idx + 1
+      }));
+
+      if (currentMode === 1) {
+        currentExam = shuffleArray(taggedBank).slice(0, 50);
+      } else {
+        const startIdx = (currentSet - 1) * 50;
+        const endIdx = currentSet * 50;
+        // Strictly non-shuffled order from question bank
+        currentExam = taggedBank.slice(startIdx, endIdx);
+      }
+
+      userAnswers = {};
+      score = 0;
+      isSubmitted = false;
+
+      const modeTitle = getModeTitle();
+      document.getElementById("headerModeLabel").innerText = modeTitle;
+      document.getElementById("activeExamInfo").innerText = `Active: ${modeTitle} • Total Questions: 50`;
+      document.getElementById("answeredCount").innerText = "0";
+      document.getElementById("liveScore").innerText = "0";
+      document.getElementById("resultCard").style.display = "none";
+
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById("quizContainer");
+      container.innerHTML = "";
+
+      const letters = ["A", "B", "C", "D"];
+
+      currentExam.forEach((entry, qIndex) => {
+        const item = entry.item;
+        const card = document.createElement("div");
+        card.className = "question-card";
+        card.id = `q-card-${qIndex}`;
+
+        let optionsHTML = "";
+        item.options.forEach((opt, optIndex) => {
+          optionsHTML += `
+            <label class="option-label" id="label-${qIndex}-${optIndex}">
+              <input type="checkbox" id="chk-${qIndex}-${optIndex}" onchange="handleSelect(${qIndex}, ${optIndex})" />
+              <span><strong>${letters[optIndex]}.</strong> ${escapeHTML(opt)}</span>
+            </label>
+          `;
+        });
+
+        const tagText = currentMode === 2
+          ? `Bank #${entry.bankNumber}`
+          : `Q${qIndex + 1} (Bank #${entry.bankNumber})`;
+
+        card.innerHTML = `
+          <div class="q-header">
+            <div class="q-title">${qIndex + 1}. ${escapeHTML(item.q)}</div>
+            <span class="q-num">${tagText}</span>
+          </div>
+          <div class="options-list">${optionsHTML}</div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    function handleSelect(qIndex, selectedOptIndex) {
+      if (userAnswers[qIndex] !== undefined || isSubmitted) {
+        const chk = document.getElementById(`chk-${qIndex}-${selectedOptIndex}`);
+        chk.checked = (userAnswers[qIndex] === selectedOptIndex);
+        return;
+      }
+
+      userAnswers[qIndex] = selectedOptIndex;
+      const correctIndex = currentExam[qIndex].item.ans;
+      const card = document.getElementById(`q-card-${qIndex}`);
+      card.classList.add("locked");
+
+      for (let i = 0; i < 4; i++) {
+        const box = document.getElementById(`chk-${qIndex}-${i}`);
+        if (box) box.disabled = true;
+      }
+
+      const selectedLabel = document.getElementById(`label-${qIndex}-${selectedOptIndex}`);
+      const correctLabel = document.getElementById(`label-${qIndex}-${correctIndex}`);
+
+      if (selectedOptIndex === correctIndex) {
+        selectedLabel.classList.add("option-correct");
+        score++;
+      } else {
+        selectedLabel.classList.add("option-wrong");
+        correctLabel.classList.add("option-correct");
+      }
+
+      document.getElementById("answeredCount").innerText = Object.keys(userAnswers).length;
+      document.getElementById("liveScore").innerText = score;
+    }
+
+    function getRatingDetails(marks) {
+      if (marks >= 45) {
+        return {
+          remark: "Improved (Outstanding!)",
+          stars: "★★★★★",
+          cssClass: "verdict-improved",
+          subtext: "Above Average Performance! Excellent mastery of AWS & Python."
+        };
+      } else if (marks >= 35) {
+        return {
+          remark: "Improved",
+          stars: "★★★★☆",
+          cssClass: "verdict-improved",
+          subtext: "Above Average! Keep up the great momentum."
+        };
+      } else if (marks >= 25) {
+        return {
+          remark: "Study",
+          stars: "★★★☆☆",
+          cssClass: "verdict-study",
+          subtext: "Average Score. Revise the missed concepts and try again."
+        };
+      } else {
+        return {
+          remark: "You are brain less",
+          stars: "★☆☆☆☆",
+          cssClass: "verdict-brainless",
+          subtext: "Below Average Score. You urgently need to read the question bank!"
+        };
+      }
+    }
+
+    async function submitExam() {
+      if (isSubmitted) {
+        alert("This exam has already been submitted! Start a new set or shuffle to take another test.");
+        return;
+      }
+
+      const answeredTotal = Object.keys(userAnswers).length;
+      if (answeredTotal < 50) {
+        const proceed = confirm(`You have only answered ${answeredTotal} out of 50 questions. Unanswered questions will count as 0. Submit anyway?`);
+        if (!proceed) return;
+      }
+
+      isSubmitted = true;
+
+      currentExam.forEach((entry, qIndex) => {
+        if (userAnswers[qIndex] === undefined) {
+          const card = document.getElementById(`q-card-${qIndex}`);
+          card.classList.add("locked");
+          for (let i = 0; i < 4; i++) {
+            document.getElementById(`chk-${qIndex}-${i}`).disabled = true;
+          }
+          document.getElementById(`label-${qIndex}-${entry.item.ans}`).classList.add("option-correct");
+        }
+      });
+
+      const details = getRatingDetails(score);
+      const modeTitle = getModeTitle();
+
+      document.getElementById("resMode").innerText = modeTitle;
+      document.getElementById("finalMarks").innerText = score;
+      document.getElementById("starRating").innerText = details.stars;
+      const verdictBox = document.getElementById("verdictBox");
+      verdictBox.innerText = details.remark;
+      verdictBox.className = `verdict-badge ${details.cssClass}`;
+      document.getElementById("verdictSubtext").innerText = details.subtext;
+
+      document.getElementById("resultCard").style.display = "block";
+      saveAttempt(score, details.remark, details.stars, modeTitle);
+
+      const syncEl = document.getElementById("serverSyncMsg");
+      const serverResult = await sendToServer({
+        event: "EXAM_SUBMITTED",
+        mode: modeTitle,
+        marks: `${score} / 50`,
+        rating: details.stars,
+        remark: details.remark,
+        timestamp: new Date().toLocaleString()
+      });
+
+      if (serverResult.sent) {
+        syncEl.style.color = "#16a34a";
+        syncEl.innerText = "✓ Marks synced to server.";
+      } else {
+        syncEl.style.color = "#64748b";
+        syncEl.innerText = "✓ Saved in browser storage (add SERVER_API_URL in code to sync to Google Sheets/Server).";
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function saveAttempt(marks, remark, stars, modeTitle) {
+      let history = [];
+      try {
+        history = JSON.parse(localStorage.getItem("aws_python_exam_history")) || [];
+      } catch (e) {
+        history = [];
+      }
+
+      const now = new Date();
+      const dateStr = now.toLocaleDateString() + " " + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      history.unshift({
+        mode: modeTitle,
+        date: dateStr,
+        marks: `${marks} / 50`,
+        stars: stars,
+        remark: remark
+      });
+
+      try {
+        localStorage.setItem("aws_python_exam_history", JSON.stringify(history));
+      } catch (e) {
+        console.warn("Storage unavailable");
+      }
+
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const container = document.getElementById("historyContent");
+      let history = [];
+      try {
+        history = JSON.parse(localStorage.getItem("aws_python_exam_history")) || [];
+      } catch (e) {
+        history = [];
+      }
+
+      if (history.length === 0) {
+        container.innerHTML = `<p class="empty-msg">No saved submissions yet. Complete and submit an exam to record your marks.</p>`;
+        return;
+      }
+
+      let rows = "";
+      history.forEach((entry, idx) => {
+        rows += `
+          <tr>
+            <td>#${history.length - idx}</td>
+            <td>${escapeHTML(entry.mode || "-")}</td>
+            <td>${entry.date}</td>
+            <td><strong>${entry.marks}</strong></td>
+            <td style="color:#f59e0b;">${entry.stars}</td>
+            <td><strong>${entry.remark}</strong></td>
+          </tr>
+        `;
+      });
+
+      container.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Mode / Set</th>
+              <th>Date & Time</th>
+              <th>Marks</th>
+              <th>Rating</th>
+              <th>Status / Remark</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    }
+
+    function exportRecordsCSV() {
+      let history = [];
+      try {
+        history = JSON.parse(localStorage.getItem("aws_python_exam_history")) || [];
+      } catch (e) {
+        history = [];
+      }
+
+      if (history.length === 0) {
+        alert("No records to export yet!");
+        return;
+      }
+
+      let csv = "Mode/Set,Date,Marks,Remark\n";
+      history.forEach(item => {
+        const cleanMode = `"${(item.mode || "").replace(/"/g, '""')}"`;
+        const cleanDate = `"${(item.date || "").replace(/"/g, '""')}"`;
+        const cleanMarks = `"${(item.marks || "").replace(/"/g, '""')}"`;
+        const cleanRemark = `"${(item.remark || "").replace(/"/g, '""')}"`;
+        csv += `${cleanMode},${cleanDate},${cleanMarks},${cleanRemark}\n`;
+      });
+
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "AWS_Python_Exam_Results.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function clearHistory() {
+      if (confirm("Are you sure you want to delete all saved local records?")) {
+        localStorage.removeItem("aws_python_exam_history");
+        renderHistory();
+      }
+    }
+
+    window.onload = function () {
+      renderHistory();
+      switchMode(1);
+    };
+  </script>
+</body>
+</html>
